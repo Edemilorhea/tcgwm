@@ -67,11 +67,11 @@ fn floating_focus_target(
     Direction::Left => origin_container
       .next_siblings()
       .find(is_floating)
-      .or_else(|| floating_siblings.last()),
+      .or_else(|| floating_siblings.next()),
     Direction::Right => origin_container
       .prev_siblings()
       .find(is_floating)
-      .or_else(|| floating_siblings.next()),
+      .or_else(|| floating_siblings.last()),
     // Cannot focus vertically from a floating window.
     _ => None,
   }
