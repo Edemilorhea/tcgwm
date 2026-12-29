@@ -8,6 +8,7 @@
 | 焦點移到另一個螢幕時不再卡死 | [#1491](https://github.com/glzr-io/glazewm/pull/1491)，Stian Eklund |
 | 移動視窗失敗時，視窗不再永久隱藏 | [#1470](https://github.com/glzr-io/glazewm/pull/1470)，Diego Collao |
 | 三個以上浮動視窗時，左右切換焦點不再漏掉視窗 | [#1489](https://github.com/glzr-io/glazewm/issues/1489) |
+| 由其他視窗開啟的視窗（例如設定對話框），一開始就是浮動視窗 | TCGWM |
 
 執行檔名稱仍是 `glazewm.exe`，設定檔位置也相同，所以不能和官方版同時安裝。執行檔沒有數位簽章。
 

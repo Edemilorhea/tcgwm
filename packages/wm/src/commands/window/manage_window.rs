@@ -298,8 +298,17 @@ fn window_state_to_create(
     ));
   }
 
-  // Initialize windows that can't be resized as floating.
-  if !native_properties.is_resizable {
+  // Windows opened by another window (e.g. a settings dialog) are
+  // resizable in some apps, but should keep their own size instead of
+  // being tiled.
+  #[cfg(target_os = "windows")]
+  let is_owned = native_properties.has_owner_window;
+  #[cfg(not(target_os = "windows"))]
+  let is_owned = false;
+
+  // Initialize owned windows and windows that can't be resized as
+  // floating.
+  if is_owned || !native_properties.is_resizable {
     return Ok(WindowState::Floating(
       config.value.window_behavior.state_defaults.floating.clone(),
     ));

@@ -14,6 +14,8 @@ pub struct NativeWindowProperties {
   pub is_resizable: bool,
   #[cfg(target_os = "windows")]
   pub shadow_borders: RectDelta,
+  #[cfg(target_os = "windows")]
+  pub has_owner_window: bool,
 }
 
 impl TryFrom<&NativeWindow> for NativeWindowProperties {
@@ -31,6 +33,8 @@ impl TryFrom<&NativeWindow> for NativeWindowProperties {
       is_resizable: native_window.is_resizable()?,
       #[cfg(target_os = "windows")]
       shadow_borders: native_window.shadow_borders()?,
+      #[cfg(target_os = "windows")]
+      has_owner_window: native_window.has_owner_window(),
     })
   }
 }
