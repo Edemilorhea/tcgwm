@@ -1,3 +1,24 @@
+# TCGWM
+
+[GlazeWM](https://github.com/glzr-io/glazewm) 3.10.1 的個人修改版，2026-12-30 開始修改。不是官方版本，問題請不要回報給 GlazeWM。
+
+| 修正 | 來源 |
+|---|---|
+| 不支援各螢幕縮放的程式，平鋪時不再跑到隔壁螢幕 | [#1490](https://github.com/glzr-io/glazewm/pull/1490)，Stian Eklund |
+| 焦點移到另一個螢幕時不再卡死 | [#1491](https://github.com/glzr-io/glazewm/pull/1491)，Stian Eklund |
+| 移動視窗失敗時，視窗不再永久隱藏 | [#1470](https://github.com/glzr-io/glazewm/pull/1470)，Diego Collao |
+| 三個以上浮動視窗時，左右切換焦點不再漏掉視窗 | [#1489](https://github.com/glzr-io/glazewm/issues/1489) |
+
+執行檔名稱仍是 `glazewm.exe`，設定檔位置也相同，所以不能和官方版同時安裝。執行檔沒有數位簽章。
+
+```powershell
+scoop bucket add edemilorhea https://github.com/Edemilorhea/scoop-bucket
+scoop install edemilorhea/tcgwm
+```
+
+授權與 GlazeWM 相同，為 GPL-3.0，見 `LICENSE.md`。以下是 GlazeWM 原本的說明。
+
+---
 <div align="center">
 
 > V3 is finally out - check out the changelog [here](https://github.com/glzr-io/GlazeWM/releases) 🔥

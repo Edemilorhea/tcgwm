@@ -1,0 +1,46 @@
+name: TCGWM release
+
+on:
+  push:
+    tags: ["v*-tc.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    env:
+      # The version of GlazeWM this build is based on.
+      VERSION_NUMBER: 3.10.1
+      RUSTUP_TOOLCHAIN: nightly-2026-11-14
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install toolchain
+        shell: pwsh
+        run: rustup toolchain install $env:RUSTUP_TOOLCHAIN --profile minimal
+
+      - name: Test and build
+        shell: pwsh
+        run: |
+          if (-not $env:GITHUB_REF_NAME.StartsWith("v$env:VERSION_NUMBER-tc.")) { throw "Tag does not match $env:VERSION_NUMBER" }
+          cargo test --locked -p wm
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo build --locked --release --workspace
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Package and publish
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $zip = "tcgwm-$($env:GITHUB_REF_NAME.Substring(1))-x64.zip"
+          New-Item -ItemType Directory -Force package/cli | Out-Null
+          Copy-Item target/release/glazewm.exe, target/release/glazewm-watcher.exe, LICENSE.md, README.md package
+          Copy-Item target/release/glazewm-cli.exe package/cli/glazewm.exe
+          Compress-Archive -Path package/* -DestinationPath $zip
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+          "$hash  $zip" | Set-Content "$zip.sha256"
+          gh release create $env:GITHUB_REF_NAME $zip "$zip.sha256" --repo $env:GITHUB_REPOSITORY --title $env:GITHUB_REF_NAME --notes "GlazeWM $env:VERSION_NUMBER with the fixes listed in README.md. Unsigned build."
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
